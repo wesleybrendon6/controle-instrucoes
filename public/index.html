@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Controle de Instruções</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                CI
+            </div>
+
+            <div class="logo-text">
+                <strong>CONTROLE</strong>
+                <span>DE INSTRUÇÕES</span>
+            </div>
+        </div>
+
+
+        <nav>
+
+            <button
+                class="menu-item active"
+                onclick="mostrarPagina('dashboard')">
+
+                <span>▦</span>
+
+                Dashboard
+
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="mostrarPagina('instrucoes')">
+
+                <span>☷</span>
+
+                Instruções
+
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="mostrarPagina('agenda')">
+
+                <span>▣</span>
+
+                Agenda
+
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            Sistema de Controle
+
+            <small>
+                v1.0
+            </small>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+
+                <h1 id="tituloPagina">
+                    Dashboard
+                </h1>
+
+                <p id="subtituloPagina">
+                    Visão geral das instruções
+                </p>
+
+            </div>
+
+
+            <button
+                class="btn-primary"
+                onclick="abrirModal()">
+
+                + Nova instrução
+
+            </button>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section
+            id="dashboard"
+            class="pagina">
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <div class="card-label">
+                        TOTAL DE INSTRUÇÕES
+                    </div>
+
+                    <div
+                        class="card-value"
+                        id="total">
+
+                        0
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-label">
+                        AGENDADAS
+                    </div>
+
+                    <div
+                        class="card-value"
+                        id="agendadas">
+
+                        0
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-label">
+                        REALIZADAS
+                    </div>
+
+                    <div
+                        class="card-value"
+                        id="realizadas">
+
+                        0
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-label">
+                        CANCELADAS
+                    </div>
+
+                    <div
+                        class="card-value"
+                        id="canceladas">
+
+                        0
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Próximas instruções
+                        </h2>
+
+                        <p>
+                            Instruções programadas
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="btn-secondary"
+                        onclick="mostrarPagina('instrucoes')">
+
+                        Ver todas
+
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="proximasInstrucoes"
+                    class="lista-instrucoes">
+
+                    <div class="vazio">
+                        Nenhuma instrução cadastrada.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INSTRUÇÕES -->
+
+        <section
+            id="instrucoes"
+            class="pagina hidden">
+
+            <div class="section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Instruções
+                        </h2>
+
+                        <p>
+                            Gerencie todas as instruções cadastradas
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="filtros">
+
+                    <input
+                        type="text"
+                        id="busca"
+                        placeholder="Pesquisar instrução, instrutor ou local..."
+                        oninput="carregarInstrucoes()">
+
+
+                    <select
+                        id="categoria"
+                        onchange="carregarInstrucoes()">
+
+                        <option value="">
+                            Todas as categorias
+                        </option>
+
+                        <option value="Armamento">
+                            Armamento
+                        </option>
+
+                        <option value="Legislação">
+                            Legislação
+                        </option>
+
+                        <option value="Tática">
+                            Tática
+                        </option>
+
+                        <option value="Condicionamento">
+                            Condicionamento
+                        </option>
+
+                        <option value="Procedimentos">
+                            Procedimentos
+                        </option>
+
+                        <option value="Outros">
+                            Outros
+                        </option>
+
+                    </select>
+
+
+                    <select
+                        id="statusFiltro"
+                        onchange="carregarInstrucoes()">
+
+                        <option value="">
+                            Todos os status
+                        </option>
+
+                        <option value="Agendada">
+                            Agendada
+                        </option>
+
+                        <option value="Realizada">
+                            Realizada
+                        </option>
+
+                        <option value="Cancelada">
+                            Cancelada
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div
+                    id="listaCompleta"
+                    class="lista-instrucoes">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AGENDA -->
+
+        <section
+            id="agenda"
+            class="pagina hidden">
+
+            <div class="section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Agenda
+                        </h2>
+
+                        <p>
+                            Instruções programadas
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="agendaLista"
+                    class="lista-instrucoes">
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- MODAL -->
+
+    <div
+        id="modal"
+        class="modal hidden">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2 id="modalTitulo">
+                        Nova instrução
+                    </h2>
+
+                    <p>
+                        Cadastre uma nova instrução
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="btn-fechar"
+                    onclick="fecharModal()">
+
+                    ×
+
+                </button>
+
+            </div>
+
+
+            <form id="formInstrucao">
+
+                <input
+                    type="hidden"
+                    id="instrucaoId">
+
+
+                <div class="form-grid">
+
+                    <div class="campo campo-full">
+
+                        <label>
+                            Título da instrução
+                        </label>
+
+                        <input
+                            type="text"
+                            id="titulo"
+                            placeholder="Ex.: Instrução de abordagem"
+                            required>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label>
+                            Instrutor
+                        </label>
+
+                        <input
+                            type="text"
+                            id="instrutor"
+                            placeholder="Nome do instrutor"
+                            required>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label>
+                            Categoria
+                        </label>
+
+                        <select id="categoriaForm">
+
+                            <option value="">
+                                Selecione
+                            </option>
+
+                            <option value="Armamento">
+                                Armamento
+                            </option>
+
+                            <option value="Legislação">
+                                Legislação
+                            </option>
+
+                            <option value="Tática">
+                                Tática
+                            </option>
+
+                            <option value="Condicionamento">
+                                Condicionamento
+                            </option>
+
+                            <option value="Procedimentos">
+                                Procedimentos
+                            </option>
+
+                            <option value="Outros">
+                                Outros
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label>
+                            Data
+                        </label>
+
+                        <input
+                            type="date"
+                            id="data"
+                            required>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label>
+                            Horário
+                        </label>
+
+                        <input
+                            type="time"
+                            id="horario">
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label>
+                            Local
+                        </label>
+
+                        <input
+                            type="text"
+                            id="local"
+                            placeholder="Local da instrução">
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label>
+                            Status
+                        </label>
+
+                        <select id="status">
+
+                            <option value="Agendada">
+                                Agendada
+                            </option>
+
+                            <option value="Realizada">
+                                Realizada
+                            </option>
+
+                            <option value="Cancelada">
+                                Cancelada
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo campo-full">
+
+                        <label>
+                            Descrição
+                        </label>
+
+                        <textarea
+                            id="descricao"
+                            rows="5"
+                            placeholder="Descrição da instrução..."></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn-secondary"
+                        onclick="fecharModal()">
+
+                        Cancelar
+
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="btn-primary">
+
+                        Salvar instrução
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="/script.js"></script>
+
+</body>
+
+</html>
